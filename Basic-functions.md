@@ -86,6 +86,7 @@ fingerprint.md5()
 #### Compression
 Support for gzip and zlib.
 
+**Zlib support for file compression/decompression is not finished, only for event contents**
 ```groovy
 // Compress a file
 gzip.compress (
@@ -101,11 +102,12 @@ gzip.decompress (
 
 // Decompress a payload
 gzip.decompress()
+zlib.decompress()
 
 // Compress a payload
 gzip.compress()
+zlib.compress()
 ```
-**Zlib support for file compression/decompression is not finished, only for event contents**
 
 #### Timestamps
 Helps out converting different times to logstash compatible @timestamp:ISO_8601.
