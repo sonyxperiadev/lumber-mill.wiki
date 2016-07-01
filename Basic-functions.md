@@ -98,6 +98,16 @@ computeIfExists('fieldName')
 computeIfAbsent('fieldName')
 ```
 
+#### Conditional Samples
+
+We will use the same function in all samples but the rule applies for any of them.
+
+```groovy
+// Invokes a function
+computeIfAbsent('fingerprint') {
+    fingerprint.md5()
+}
+
 
 ```
 
