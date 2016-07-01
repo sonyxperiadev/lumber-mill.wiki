@@ -40,8 +40,74 @@ addField ( 'field1', 1.2)
 addField ( 'field1', 1.2d)
 addField ( 'field1', true)
 ```
+#### Console
 
-### Timestamps
+Debug by printing to standard out is *done with doOnNext()* and by using
+the console object.
+
+```groovy
+observable.doOnNext( console.stdout() )
+```
+
+#### Base64
+Base64 encoding/decoding of an event.
+
+```groovy
+base64.encode()
+
+base64.decode()
+```
+
+#### File operations
+Read each line of a file
+
+```groovy
+file.lines (
+   file: 'fileName', // Supports patterns
+   codec: Codecs.BYTES, // Optional, defaults to Codecs.TEXT_TO_JSON
+)
+```
+
+#### Fingerprint (checksum)
+Adds a fingerprint based on either the complete payload or based on on or more fields (supports pattern).
+
+It is up to the user to create the source string to be used as fingerprint.
+Best practice to separate each 'word' with a char, like a pipe (|) char to prevent
+any unexpected behaviour. Read more at https://github.com/google/guava/wiki/HashingExplained.
+
+```groovy
+fingerprint.md5 ('{@timestamp}|{message}')
+
+// From raw payload
+fingerprint.md5()
+
+```
+
+#### Compression
+Support for gzip and zlib.
+
+```groovy
+// Compress a file
+gzip.compress (
+    file: 'fileName', // Supports pattern
+    output_field: 'reference_to_compressed_file' // Optional, defaults to gzip_path_compressed
+)
+
+// Decompress a file
+gzip.decompress (
+    file: 'fileName', // Supports pattern
+    output_field: 'reference_to_decompressed_file' // Optional, defaults to gzip_path_decompressed
+)
+
+// Decompress a payload
+gzip.decompress()
+
+// Compress a payload
+gzip.compress()
+```
+**Zlib support for file compression/decompression is not finished, only for event contents**
+
+#### Timestamps
 Helps out converting different times to logstash compatible @timestamp:ISO_8601.
 
 ```groovy
