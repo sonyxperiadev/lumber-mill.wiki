@@ -3,17 +3,20 @@
 **Wiki is under development, adding piece by piece!**
 
 #### Why use Lumber Mill?
-We built Lumber Mill because
 
-* The support for AWS services like S3, Kinesis etc where not suitable
-* We needed something that can be easily adapted and extended so an API was more suitable than just a runtime.
-* We needed different deployment options, where AWS Lambda was one
-* We needed simple deployment
+* API instead of Runtime
+* Very simple to adapt and extend, add any third-party deps you need
+* Simple deployment as AWS Lambdas
+* Support for AWS Cloudwatch Logs, S3 and Kinesis
 
-#### How do we use it?
+##### Samples of our use
 
-* AWS Lambdas with S3 event sources processes ELB logs.
-* AWS Lambdas with Cloudwatch Logs event sources processes logs from cloudtrail, application, cfn and other Lambdas.
-* AWS Lambdas with Kinesis event sources processes logs and metrics from other system.
-* Http servers as "shovels" or proxies in front of AWS infrastructure and Elasticsearch.
-* KCL processing of kinesis where AWS Lambdas are not a suitable.
+* ELB Logs (S3) - As ELB logs arrive on S3 and AWS Lambda downloads, gzip and puts the gzipped version back to S3.
+ It then reads each line, parse into json, grok and stores entries in Kinesis or Elasticsearch.
+ 
+* Cloudwatch Logs - Cloudtrail, application and AWS Lambda logs are processed an stored in Kinesis or Elasticsearch.
+
+* Kinesis - For some services, logs are written to kinesis from multiples sources and a single lambda can process these and
+forward to Elasticsearch.
+
+* Http servers (proxies) for simple ingestion into S3, Kinesis or Elasticsearch.
